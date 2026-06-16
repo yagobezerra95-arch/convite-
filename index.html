@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>oi, Andressa. quero te perguntar uma coisa</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f8f7f4;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #app { width: 100%; max-width: 390px; padding: 1.5rem 1.25rem; }
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadein 0.35s ease; }
+  @keyframes fadein { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .hero { font-size: 72px; text-align: center; margin: 1.5rem 0 1rem; animation: bounce 1.2s infinite alternate ease-in-out; display: block; }
+  @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+  h1 { font-size: 22px; font-weight: 600; color: #1a1a1a; text-align: center; line-height: 1.35; margin-bottom: 0.6rem; }
+  p.sub { font-size: 15px; color: #666; text-align: center; line-height: 1.65; margin-bottom: 1.5rem; }
+  .card { background: #fff; border: 1px solid #e8e6e1; border-radius: 16px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+  .card-row { display: flex; align-items: flex-start; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f0eeea; }
+  .card-row:last-child { border-bottom: none; }
+  .card-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .card-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+  .card-value { font-size: 15px; font-weight: 600; color: #1a1a1a; }
+  .btn { display: block; width: 100%; padding: 15px; border-radius: 14px; border: none; font-size: 16px; font-weight: 600; cursor: pointer; margin-bottom: 10px; transition: transform 0.12s, opacity 0.12s; }
+  .btn:active { transform: scale(0.97); }
+  .btn-sim { background: #1a9e70; color: #fff; }
+  .btn-nao { background: #fff; color: #555; border: 1px solid #ddd; font-size: 14px; font-weight: 500; transition: all 0.3s ease; }
+  .big-ask { text-align: center; padding: 1.75rem 1rem; }
+  .big-ask p { font-size: 22px; font-weight: 700; color: #1a1a1a; line-height: 1.45; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 99px; background: #e1f5ee; color: #0f6e56; margin-bottom: 0.75rem; }
+  .bar-wrap { background: #eee; border-radius: 99px; height: 8px; margin: 1rem 0 0.25rem; overflow: hidden; }
+  .bar { height: 8px; background: #1a9e70; border-radius: 99px; width: 0%; transition: width 0.05s linear; }
+  .bar-label { font-size: 12px; color: #999; text-align: center; }
+  .confetti-area { text-align: center; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="screen active" id="s0">
+    <span class="hero">👀</span>
+    <h1>oi, Andressa. quero te perguntar uma coisa</h1>
+    <p class="sub">abre aí, mas é escolha sua.<br>rsrsrs.</p>
+    <button class="btn btn-sim" onclick="goTo('s1')">tô pronta, pode falar</button>
+    <button class="btn btn-nao" id="btn0nao" onclick="assusta(this)">to com medo</button>
+  </div>
+  <div class="screen" id="s1">
+    <span class="hero">📅</span>
+    <h1>sábado, dia 20</h1>
+    <p class="sub">esse dia tá livre? sim ou sim?</p>
+    <div class="card">
+      <div class="card-row">
+        <span class="card-icon">📆</span>
+        <div><div class="card-label">data</div><div class="card-value">sábado, 20 de junho</div></div>
+      </div>
+      <div class="card-row">
+        <span class="card-icon">⏰</span>
+        <div><div class="card-label">horário</div><div class="card-value">um pouco antes do almoço</div></div>
+      </div>
+      <div class="card-row">
+        <span class="card-icon">📍</span>
+        <div><div class="card-label">local</div><div class="card-value">num lugar bom. prometo.</div></div>
+      </div>
+    </div>
+    <button class="btn btn-sim" onclick="goTo('s2')">continua, tô curiosa</button>
+    <button class="btn btn-nao" id="btn1nao" onclick="foge(this)">sábado é sagrado</button>
+  </div>
+  <div class="screen" id="s2">
+    <span class="hero">🎯</span>
+    <h1>então vai lá a pergunta</h1>
+    <p class="sub">responda sim ou sim<br>(vou entender que não é sim)</p>
+    <div class="card">
+      <div class="big-ask">
+        <p>vamos dar uma volta<br>no sábado? 🥺</p>
+      </div>
+    </div>
+    <button class="btn btn-sim" onclick="goTo('s3')">sim, bora!!! 🎉</button>
+    <button class="btn btn-nao" id="btn2nao" onclick="some(this)">preciso pensar...</button>
+  </div>
+  <div class="screen" id="s3">
+    <div class="confetti-area">
+      <span class="hero" style="animation-duration:0.6s">🥳</span>
+    </div>
+    <div style="text-align:center; margin-bottom:1rem;">
+      <span class="tag">missão cumprida</span>
+      <h1>que ótimo! eu já imaginava que você aceitaria!</h1>
+    </div>
+    <p class="sub">sábado vai ser ótimo.<br>prometo que não chego muito atrasado.</p>
+    <div class="card">
+      <div class="card-row">
+        <span class="card-icon">✅</span>
+        <div><div class="card-label">status</div><div class="card-value" style="color:#0f6e56;">confirmado!</div></div>
+      </div>
+      <div class="card-row">
+        <span class="card-icon">✨</span>
+        <div><div class="card-label">vibe</div><div class="card-value">boa demais</div></div>
+      </div>
+    </div>
+    <div class="bar-wrap"><div class="bar" id="pbar"></div></div>
+    <p class="bar-label" id="bar-txt">empolgação: 0%</p>
+  </div>
+</div>
+<script>
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+    if (id === 's3') startBar();
+  }
+  function assusta(btn) {
+    btn.textContent = 'medo de quê? abre logo';
+    btn.onclick = () => goTo('s1');
+  }
+  let fogeCount = 0;
+  const fogeTexts = ['nossa, q insistente', 'tá teimando né...', 'ok ok... bora então 😅'];
+  function foge(btn) {
+    fogeCount++;
+    if (fogeCount >= 3) { goTo('s2'); return; }
+    btn.style.opacity = '0.6';
+    btn.textContent = fogeTexts[fogeCount - 1];
+    btn.style.fontSize = (14 - fogeCount * 1.5) + 'px';
+  }
+  let someCount = 0;
+  const someTexts = ['3 segundos pra pensar...', 'acabou seu tempo, dia 20 então 😅', 'acabou seu tempo, dia 20 então 😅'];
+  function some(btn) {
+    someCount++;
+    if (someCount >= 3) { goTo('s3'); return; }
+    btn.style.fontSize = (13 - someCount * 2) + 'px';
+    btn.textContent = someTexts[someCount - 1];
+  }
+  function startBar() {
+    let v = 0;
+    const bar = document.getElementById('pbar');
+    const txt = document.getElementById('bar-txt');
+    const iv = setInterval(() => {
+      v = Math.min(v + 2, 100);
+      bar.style.width = v + '%';
+      txt.textContent = 'empolgação: ' + v + '%';
+      if (v >= 100) { txt.textContent = 'empolgação: 100% 🔥'; clearInterval(iv); }
+    }, 25);
+  }
+</script>
+</body>
+</html>
